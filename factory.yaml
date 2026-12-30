@@ -1,0 +1,92 @@
+apiVersion: ofs/v1
+kind: SoftwareFactory
+metadata:
+  name: savi-evalue
+  mode: single
+  archetype: oss-rust-hybrid
+  description: >-
+    Zero-dependency Python and Pure Safe Rust exact-rational scientific inference engine:
+    anytime-valid Ville supermartingale & e-BH monitor, VanderWeele-Ding confounding
+    E-value + mechanistic gate, and Popperian TOST kill-tripwire compiler.
+  tags:
+    - ab-testing
+    - anytime-valid-inference
+    - causal-inference
+    - e-values
+    - equivalence-testing
+    - falsifiability
+    - martingale
+    - mcp
+    - model-context-protocol
+    - python
+    - rust
+    - sequential-testing
+    - zero-dependency
+  private_quarantined: false
+  allow_public_release: true
+  wire_protocol: harness-pack/v1.1
+  accepted_protocols:
+    - harness-pack/v1
+    - harness-pack/v1.1
+  andon_quarantine_on_failure: true
+  evidence_bundle_required: true
+  repos:
+    - savi-evalue
+workers:
+  - id: builder
+    role: implementer
+    harness: antigravity
+    write_set:
+      - src/
+      - rust/
+      - pyproject.toml
+      - factory.yaml
+  - id: verifier
+    role: independent_verifier
+    harness: antigravity
+    write_set:
+      - tests/
+stages:
+  - id: intake
+    order: 1
+    isolated_context: true
+  - id: implement
+    order: 2
+    isolated_context: true
+  - id: holdout-qa
+    order: 3
+    isolated_context: true
+  - id: release
+    order: 4
+    isolated_context: true
+runners:
+  - id: local-sandbox
+    type: process
+    worktree_isolation: true
+    network_egress: false
+scorers:
+  - id: det-pytest
+    type: deterministic
+    command: pytest
+    order: 1
+    required: true
+  - id: det-ruff
+    type: deterministic
+    command: ruff
+    order: 2
+    required: true
+  - id: det-mypy
+    type: deterministic
+    command: mypy
+    order: 3
+    required: true
+  - id: det-cargo-test
+    type: deterministic
+    command: cargo test
+    order: 4
+    required: true
+  - id: det-cargo-clippy
+    type: deterministic
+    command: cargo clippy
+    order: 5
+    required: true

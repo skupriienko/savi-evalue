@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=75.0.0", "wheel>=0.44.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "savi-evalue"
+version = "0.1.0"
+description = "Zero-dependency Python and Pure Safe Rust exact-rational scientific inference engine: anytime-valid Ville supermartingale & e-BH monitor, VanderWeele-Ding confounding E-value + mechanistic gate, and Popperian TOST kill-tripwire compiler."
+readme = "README.md"
+authors = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+maintainers = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = [
+    "ab-testing",
+    "anytime-valid-inference",
+    "causal-inference",
+    "e-values",
+    "equivalence-testing",
+    "falsifiability",
+    "martingale",
+    "mcp",
+    "model-context-protocol",
+    "python",
+    "rust",
+    "sequential-testing",
+    "zero-dependency",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "hypothesis>=6.100.0",
+    "ruff>=0.11.0",
+    "mypy>=1.14.0",
+    "bandit>=1.7.0",
+    "build>=1.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/savi-evalue"
+Documentation = "https://github.com/skupriienko/savi-evalue#readme"
+Repository = "https://github.com/skupriienko/savi-evalue.git"
+Issues = "https://github.com/skupriienko/savi-evalue/issues"
+
+[project.scripts]
+savi-evalue = "savi_evalue.cli:main"
+savi-evalue-mcp = "savi_evalue.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+savi_evalue = ["py.typed", "_bin/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-W error"
+pythonpath = ["src"]
+cache_dir = "/tmp/savi-evalue-pytest-cache"
+markers = ["fuzz_long: long-running fuzzing"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+cache-dir = "/tmp/savi-evalue-ruff-cache"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+cache_dir = "/tmp/savi-evalue-mypy-cache"

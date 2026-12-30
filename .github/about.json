@@ -1,0 +1,21 @@
+{
+  "name": "savi-evalue",
+  "description": "Zero-dependency Python and Pure Safe Rust exact-rational scientific inference engine: anytime-valid Ville supermartingale & e-BH monitor, VanderWeele-Ding confounding E-value + mechanistic gate, and Popperian TOST kill-tripwire compiler.",
+  "topics": [
+    "ab-testing",
+    "anytime-valid-inference",
+    "causal-inference",
+    "e-values",
+    "equivalence-testing",
+    "falsifiability",
+    "martingale",
+    "mcp",
+    "model-context-protocol",
+    "python",
+    "rust",
+    "sequential-testing",
+    "zero-dependency"
+  ],
+  "license": "Apache-2.0",
+  "version": "0.1.0"
+}
